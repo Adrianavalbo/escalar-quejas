@@ -1,0 +1,35 @@
+{
+  "oficial": {
+    "n": 139,
+    "umbral": 0.14,
+    "recall": 0.96,
+    "precision": 0.5,
+    "f1": 0.658,
+    "pr_auc": 0.75,
+    "roc_auc": 0.838,
+    "brier": 0.159,
+    "costo_por_queja": 0.417,
+    "pct_escalado": 69.1,
+    "vp": 48,
+    "fp": 48,
+    "fn": 2,
+    "vn": 41
+  },
+  "con_4_etiquetas_corregidas": {
+    "n": 139,
+    "umbral": 0.14,
+    "recall": 0.981,
+    "precision": 0.531,
+    "f1": 0.689,
+    "pr_auc": 0.783,
+    "roc_auc": 0.863,
+    "brier": 0.153,
+    "costo_por_queja": 0.36,
+    "pct_escalado": 69.1,
+    "vp": 51,
+    "fp": 45,
+    "fn": 1,
+    "vn": 42
+  },
+  "nota": "Corrección declarada: 4 etiquetas de prueba revisadas por la autora tras el análisis de errores. El resultado oficial es el de la corrida 1."
+}

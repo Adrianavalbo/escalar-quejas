@@ -1,0 +1,55 @@
+{
+  "umbral_final": 0.14,
+  "calibracion_vs_costo": {
+    "calibrada": {
+      "n": 139,
+      "umbral": 0.14,
+      "recall": 0.96,
+      "precision": 0.5,
+      "f1": 0.658,
+      "pr_auc": 0.75,
+      "roc_auc": 0.838,
+      "brier": 0.159,
+      "costo_por_queja": 0.417,
+      "pct_escalado": 69.1,
+      "vp": 48,
+      "fp": 48,
+      "fn": 2,
+      "vn": 41
+    },
+    "sin_calibrar_umbral_por_costo_en_val": {
+      "n": 139,
+      "umbral": 0.16,
+      "recall": 0.96,
+      "precision": 0.5,
+      "f1": 0.658,
+      "pr_auc": 0.75,
+      "roc_auc": 0.838,
+      "brier": 0.169,
+      "costo_por_queja": 0.417,
+      "pct_escalado": 69.1,
+      "vp": 48,
+      "fp": 48,
+      "fn": 2,
+      "vn": 41
+    },
+    "sin_calibrar_umbral_0.5": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 0.34,
+      "precision": 0.85,
+      "f1": 0.486,
+      "pr_auc": 0.75,
+      "roc_auc": 0.838,
+      "brier": 0.169,
+      "costo_por_queja": 1.209,
+      "pct_escalado": 14.4,
+      "vp": 17,
+      "fp": 3,
+      "fn": 33,
+      "vn": 86
+    },
+    "ece_calibrada": 0.078,
+    "ece_sin_calibrar": 0.115
+  }
+}

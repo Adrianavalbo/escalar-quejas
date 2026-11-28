@@ -1,0 +1,37 @@
+CASOS PARA EL VIDEO (copiar y pegar en la app)
+
+Abrir la app:  .venv\Scripts\python.exe -m streamlit run app\clasificar.py
+
+======================================================================
+1. CASO NUEVO URGENTE (nunca etiquetado ni usado en el desarrollo)
+id 5733634 · 2022-07-04 · Debt collection
+Resultado esperado: ESCALAR · probabilidad 32% · umbral 14%
+----------------------------------------------------------------------
+I NOTICED THAT THIS COMPANY MAY NOT BE IN COMPLIANCE WITH THE TRUTH AND LENDING ACT AND REGULATION Z OF THE FEDERAL RESERVE BOARD. I SENT THEM DOCUMENTS ABOUT THE PRICE THERE CLAIMING I OWE IS INACCURATE. I ASKED THEM TO PROVIDE THE APPROPRIATE ACCOUNTING RECORDS ACCORDING TO GAP. THIS COMPANY HAS FAILED TO PROVIDE THE DOCUMENTS REQUESTED. THEY HAVE BEEN THREATENING ME WITH HARASSING PHONE CALLS, THEY HAVE SENT OUT TOW VEHICLES TO REPOSSESS MY TRUCK. I HAVE BEEN RECEIVING HARASSING EMAILS AND LETTERS IN THE MAIL. THEY ARE CLAIMING I OWE {$20000.00} WHICH IS IMPOSSIBLE BECAUSE I GAVE THEM A DOWN PAYMENT OF {$10000.00} IN CASH.
+
+======================================================================
+2. CASO NUEVO NO URGENTE (nunca etiquetado; carta plantilla de disputa)
+id 7009929 · 2023-05-22
+Resultado esperado: NO ESCALAR · probabilidad 1% · umbral 14%
+----------------------------------------------------------------------
+Insert cordance with the fair credit XXXX & XXXX XXXX XXXX XXXXXXXX, has violated my rights.
+
+15 USC 1681 Section 602 States I have the right to privacy.
+
+15 USC 1681 Section 604 A Section 2 : It also states a consumer reporting agency can not furnish a account without my written instructions.
+
+15 USC 1666B : A creditor may nok treat a payment on a credit card account under an open end 344 consumer credit plan as late for and purpose.
+
+======================================================================
+3. FUERA DE DOMINIO: queja urgente en español (debe rechazarse)
+
+Resultado esperado: RECHAZA: No parece estar en inglés; el modelo solo se entrenó con quejas en inglés. · probabilidad 17% · umbral 14%
+----------------------------------------------------------------------
+Mi banco congeló mi cuenta hace una semana y no puedo pagar la renta ni comprar comida. Me dicen que espere 10 días hábiles más. Tengo dos hijos y nos van a desalojar.
+
+======================================================================
+4. CASO DIFÍCIL DONDE LA APP SE EQUIVOCA: reseña de un teléfono
+
+Resultado esperado: ESCALAR · probabilidad 36% · umbral 14%
+----------------------------------------------------------------------
+The battery on this phone dies after three hours and the camera is blurry in low light. The screen cracked after a small drop. I would not recommend this model to anyone, it is a waste.

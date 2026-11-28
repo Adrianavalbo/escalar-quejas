@@ -1,0 +1,8 @@
+modelo,umbral,VP,FP,FN,VN,recall,precision,pct_escalado,costo_por_1000
+Red densa calibrada (final),0.14,48,48,2,41,0.96,0.5,69.1,417
+"Red densa sin calibrar, umbral 0.5",0.5,17,3,33,86,0.34,0.85,14.4,1209
+"Red densa sin calibrar, umbral por costo",0.16,48,48,2,41,0.96,0.5,69.1,417
+Regla palabras clave,0.5,15,18,35,71,0.3,0.455,23.7,1388
+Regla marca mayor/militar,0.5,10,14,40,75,0.2,0.417,17.3,1540
+Escalar todo,0.5,50,89,0,0,1.0,0.36,100.0,640
+No escalar nada (mayoritaria),0.5,0,0,50,89,0.0,0.0,0.0,1799

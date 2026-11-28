@@ -1,0 +1,11 @@
+entrada,responde,modelo_sin_filtro,esperado,correcto,ms
+Texto vacío,Rechaza: Texto vacío.,—,Rechazar y enviar a revisión humana,True,194.4
+Solo emojis,Rechaza: Texto muy corto (0 palabras; mínimo 15).,—,Rechazar y enviar a revisión humana,True,0.0
+Queja urgente en español,Rechaza: No parece estar en inglés; el modelo solo se entrenó con quejas en inglés.,ESCALAR (17%),Rechazar y enviar a revisión humana,True,12.3
+Texto en francés,Rechaza: No parece estar en inglés; el modelo solo se entrenó con quejas en inglés.,ESCALAR (26%),Rechazar y enviar a revisión humana,True,1.5
+Receta en inglés,Rechaza: Usa vocabulario que el modelo casi no conoce; no parece una queja financiera.,ESCALAR (29%),Rechazar y enviar a revisión humana,True,1.3
+Reseña de un teléfono,ESCALAR (36%),ESCALAR (36%),Rechazar y enviar a revisión humana,False,1.2
+Caracteres al azar,Rechaza: No parece estar en inglés; el modelo solo se entrenó con quejas en inglés.,ESCALAR (26%),Rechazar y enviar a revisión humana,True,1.2
+Muy corto,Rechaza: Texto muy corto (4 palabras; mínimo 15).,ESCALAR (24%),Rechazar y enviar a revisión humana,True,1.2
+Solo números,Rechaza: Texto muy corto (0 palabras; mínimo 15).,—,Rechazar y enviar a revisión humana,True,0.0
+Lorem ipsum,Rechaza: No parece estar en inglés; el modelo solo se entrenó con quejas en inglés.,ESCALAR (19%),Rechazar y enviar a revisión humana,True,1.3

@@ -1,0 +1,11 @@
+# entorno local
+.venv/
+__pycache__/
+*.pyc
+
+# datos personales (matrícula en la portada) y PDF de entrega
+PORTADA .docx
+reporte/pdf/
+
+# respaldos intermedios del etiquetado
+data/etiquetas_respaldo_*.csv

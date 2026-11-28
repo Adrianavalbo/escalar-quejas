@@ -1,0 +1,209 @@
+{
+  "splits": {
+    "test": {
+      "n": 139,
+      "escalar": 50,
+      "desde": "2023-05-01",
+      "hasta": "2024-01-31"
+    },
+    "train": {
+      "n": 284,
+      "escalar": 88,
+      "desde": "2021-03-02",
+      "hasta": "2022-08-26"
+    },
+    "val": {
+      "n": 126,
+      "escalar": 42,
+      "desde": "2022-09-01",
+      "hasta": "2023-04-29"
+    }
+  },
+  "hiperparametros": {
+    "capas": [
+      32
+    ],
+    "alpha": 1.0
+  },
+  "costos": {
+    "fn": 5.0,
+    "fp": 1.0
+  },
+  "prueba": {
+    "red_densa_calibrada": {
+      "n": 139,
+      "umbral": 0.14,
+      "recall": 0.96,
+      "precision": 0.5,
+      "f1": 0.658,
+      "pr_auc": 0.75,
+      "roc_auc": 0.838,
+      "brier": 0.159,
+      "costo_por_queja": 0.417,
+      "pct_escalado": 69.1,
+      "vp": 48,
+      "fp": 48,
+      "fn": 2,
+      "vn": 41
+    },
+    "red_densa_sin_calibrar_umbral_0.5": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 0.34,
+      "precision": 0.85,
+      "f1": 0.486,
+      "pr_auc": 0.75,
+      "roc_auc": 0.838,
+      "brier": 0.169,
+      "costo_por_queja": 1.209,
+      "pct_escalado": 14.4,
+      "vp": 17,
+      "fp": 3,
+      "fn": 33,
+      "vn": 86
+    },
+    "regresion_logistica_calibrada": {
+      "n": 139,
+      "umbral": 0.19,
+      "recall": 0.96,
+      "precision": 0.527,
+      "f1": 0.681,
+      "pr_auc": 0.751,
+      "roc_auc": 0.835,
+      "brier": 0.16,
+      "costo_por_queja": 0.381,
+      "pct_escalado": 65.5,
+      "vp": 48,
+      "fp": 43,
+      "fn": 2,
+      "vn": 46
+    },
+    "regla_palabras_clave": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 0.3,
+      "precision": 0.455,
+      "f1": 0.361,
+      "pr_auc": 0.388,
+      "roc_auc": 0.549,
+      "brier": 0.381,
+      "costo_por_queja": 1.388,
+      "pct_escalado": 23.7,
+      "vp": 15,
+      "fp": 18,
+      "fn": 35,
+      "vn": 71
+    },
+    "regla_marca_mayor_o_militar": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 0.2,
+      "precision": 0.417,
+      "f1": 0.27,
+      "pr_auc": 0.371,
+      "roc_auc": 0.521,
+      "brier": 0.388,
+      "costo_por_queja": 1.54,
+      "pct_escalado": 17.3,
+      "vp": 10,
+      "fp": 14,
+      "fn": 40,
+      "vn": 75
+    },
+    "escalar_todo": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 1.0,
+      "precision": 0.36,
+      "f1": 0.529,
+      "pr_auc": 0.36,
+      "roc_auc": 0.5,
+      "brier": 0.64,
+      "costo_por_queja": 0.64,
+      "pct_escalado": 100.0,
+      "vp": 50,
+      "fp": 89,
+      "fn": 0,
+      "vn": 0
+    },
+    "no_escalar_nada": {
+      "n": 139,
+      "umbral": 0.5,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.36,
+      "roc_auc": 0.5,
+      "brier": 0.36,
+      "costo_por_queja": 1.799,
+      "pct_escalado": 0.0,
+      "vp": 0,
+      "fp": 0,
+      "fn": 50,
+      "vn": 89
+    }
+  },
+  "prueba_por_pasada": {
+    "primera_pasada": {
+      "n": 127,
+      "umbral": 0.14,
+      "recall": 0.953,
+      "precision": 0.488,
+      "f1": 0.646,
+      "pr_auc": 0.75,
+      "roc_auc": 0.851,
+      "brier": 0.15,
+      "costo_por_queja": 0.417,
+      "pct_escalado": 66.1,
+      "vp": 41,
+      "fp": 43,
+      "fn": 2,
+      "vn": 41
+    },
+    "segunda_pasada_ex_dudosos": {
+      "n": 12,
+      "umbral": 0.14,
+      "recall": 1.0,
+      "precision": 0.583,
+      "f1": 0.737,
+      "pr_auc": 0.744,
+      "roc_auc": 0.571,
+      "brier": 0.252,
+      "costo_por_queja": 0.417,
+      "pct_escalado": 100.0,
+      "vp": 7,
+      "fp": 5,
+      "fn": 0,
+      "vn": 0
+    }
+  },
+  "sensibilidad_costo": [
+    {
+      "costo_fn": 2,
+      "umbral": 0.16,
+      "recall": 0.96,
+      "precision": 0.511,
+      "pct_escalado": 67.6
+    },
+    {
+      "costo_fn": 5,
+      "umbral": 0.14,
+      "recall": 0.96,
+      "precision": 0.5,
+      "pct_escalado": 69.1
+    },
+    {
+      "costo_fn": 10,
+      "umbral": 0.14,
+      "recall": 0.96,
+      "precision": 0.5,
+      "pct_escalado": 69.1
+    }
+  ],
+  "calibracion": {
+    "ece_sin_calibrar": 0.115,
+    "ece_calibrada": 0.078,
+    "brier_sin_calibrar": 0.169,
+    "brier_calibrada": 0.159
+  }
+}
