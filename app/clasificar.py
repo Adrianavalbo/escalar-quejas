@@ -39,8 +39,11 @@ st.markdown(f"""
 <style>
   :root {{ {''.join(f'--{k}:{v};' for k, v in C.items())} }}
   .stApp {{ background: var(--bg); color: var(--text); }}
-  [data-testid="stHeader"] {{ background: transparent; }}
-  .block-container {{ padding-top: 1.2rem; max-width: 860px; }}
+  /* la barra superior de Streamlit es transparente pero captura clics: solo sus botones reciben el puntero */
+  [data-testid="stHeader"] {{ background: transparent; pointer-events: none; }}
+  [data-testid="stHeader"] [data-testid="stToolbar"], [data-testid="stHeader"] button,
+  [data-testid="stHeader"] a {{ pointer-events: auto; }}
+  .block-container {{ padding-top: 3.6rem; max-width: 860px; }}
   .stApp [data-testid="stMarkdownContainer"] li, .stApp [data-testid="stMarkdownContainer"] p,
   .stApp [data-testid="stWidgetLabel"] p, .stApp label p {{ color: var(--text); }}
   [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: var(--muted) !important; }}
