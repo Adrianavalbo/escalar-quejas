@@ -21,19 +21,24 @@ RAIZ = Path(__file__).resolve().parents[1]
 REP, DATA = RAIZ / "reporte", RAIZ / "data"
 SALIDA = REP / "pdf" / "Practica1_ValdezBojorquez.pdf"
 
-for nombre, archivo in [("Arial", "arial.ttf"), ("Arial-B", "arialbd.ttf"), ("Arial-I", "ariali.ttf")]:
+for nombre, archivo in [("Times", "times.ttf"), ("Times-B", "timesbd.ttf"), ("Times-I", "timesi.ttf"),
+                        ("Times-BI", "timesbi.ttf")]:
     pdfmetrics.registerFont(TTFont(nombre, f"C:/Windows/Fonts/{archivo}"))
-pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-B", italic="Arial-I")
+pdfmetrics.registerFontFamily("Times", normal="Times", bold="Times-B", italic="Times-I", boldItalic="Times-BI")
 
+# Formato pedido: Times New Roman 12, interlineado 1.5, todo en negro, una linea en blanco tras cada subtitulo.
+TAM, INTER = 12, 18                     # 12 pt con interlineado 1.5
+TAM_TABLA = float(__import__("os").environ.get("TAM_TABLA", 10))   # tablas y pies de figura
+NEGRO = colors.black
 ss = getSampleStyleSheet()
-P = ParagraphStyle("p", parent=ss["Normal"], fontName="Arial", fontSize=9.5, leading=12.6,
-                   alignment=TA_JUSTIFY, spaceAfter=4)
-H1 = ParagraphStyle("h1", parent=P, fontName="Arial-B", fontSize=12.5, leading=15, spaceBefore=8,
-                    spaceAfter=4, textColor=colors.HexColor("#1F3A5F"), alignment=0)
-H2 = ParagraphStyle("h2", parent=H1, fontSize=10.5, leading=13, spaceBefore=5, spaceAfter=2)
-CELDA = ParagraphStyle("c", parent=P, fontSize=7.8, leading=9.4, alignment=0, spaceAfter=0)
-CAP = ParagraphStyle("cap", parent=P, fontName="Arial-I", fontSize=8, leading=10, alignment=1,
-                     textColor=colors.HexColor("#444444"))
+P = ParagraphStyle("p", parent=ss["Normal"], fontName="Times", fontSize=TAM, leading=INTER,
+                   alignment=TA_JUSTIFY, spaceAfter=6, textColor=NEGRO)
+H1 = ParagraphStyle("h1", parent=P, fontName="Times-B", fontSize=TAM, leading=INTER, spaceBefore=INTER,
+                    spaceAfter=INTER, textColor=NEGRO, alignment=0, keepWithNext=1)
+H2 = ParagraphStyle("h2", parent=H1, spaceBefore=6)
+CELDA = ParagraphStyle("c", parent=P, fontSize=TAM_TABLA, leading=TAM_TABLA * 1.2, alignment=0, spaceAfter=0)
+CAP = ParagraphStyle("cap", parent=P, fontName="Times-I", fontSize=TAM_TABLA, leading=TAM_TABLA * 1.3,
+                     alignment=1, textColor=NEGRO)
 
 
 def tabla(filas, anchos, encabezado=True):
@@ -132,7 +137,7 @@ def main():
                  ["Validación", f"{sp['val']['desde']} a {sp['val']['hasta']}", sp["val"]["n"], sp["val"]["escalar"],
                   "Hiperparámetros, calibración, umbral"],
                  ["Prueba", f"{sp['test']['desde']} a {sp['test']['hasta']}", sp["test"]["n"], sp["test"]["escalar"],
-                  "Una sola corrida final"]], [3, 4.6, 1.2, 1.7, 5.5]), Spacer(1, 4)]
+                  "Una sola corrida final"]], [3, 4.6, 1.2, 1.7, 5.5]), Spacer(1, 10)]
 
     # ---------------- 3. Decisiones ----------------
     mejor = bq.iloc[0]
@@ -175,7 +180,7 @@ def main():
     for _, r in costos.iterrows():
         filas.append([r.modelo, r.umbral, r.VP, r.FP, r.FN, r.VN, r.recall, r.precision, r.pct_escalado,
                       f"<b>{r.costo_por_1000}</b>"])
-    h += [tabla(filas, [4.6, 1.4, 0.9, 0.9, 0.9, 0.9, 1.3, 1.7, 1.7, 1.7]), Spacer(1, 4), Paragraph(
+    h += [tabla(filas, [4.0, 1.8, 0.95, 0.95, 0.95, 0.95, 1.45, 1.85, 1.75, 1.75]), Spacer(1, 10), Paragraph(
         f"<b>Lectura.</b> El modelo final cuesta <b>{c1000['Red densa calibrada (final)']} por cada 1000 quejas</b>, "
         f"contra {c1000['Escalar todo']} de escalar todo (la mejor regla trivial) y "
         f"{c1000['No escalar nada (mayoritaria)']} de la clase mayoritaria. Detecta {fin['vp']} de 50 urgentes "
@@ -236,8 +241,8 @@ def main():
     filas = [["Tipo de falla (n)", "Casos (id, tipo)", "Hipótesis de la causa"]]
     for g in grupos:
         filas.append([g[0], g[1], hip[g[0].split("</b>")[0][3:]]])
-    h += [tabla(filas, [3.6, 5.2, 7.2]), Spacer(1, 4)]
-    rev = err[err.revision_autora != ""]
+    h += [tabla(filas, [3.6, 5.2, 7.2]), Spacer(1, 10)]
+    rev = err[err.revision_autora.str.startswith("Posible error de etiqueta")]
     h += [Paragraph(
         "<b>Errores de etiqueta confirmados.</b> " + "; ".join(
             f"<b>{r.id}</b>: {r.revision_autora.split(': ', 1)[1].rstrip('.')}" for r in rev.itertuples()) + ".", P),
@@ -257,7 +262,7 @@ def main():
     filas = [["Entrada", "Qué responde la app", "Modelo sin filtro", "¿Correcto?"]]
     for r in ood.itertuples():
         filas.append([r.entrada, r.responde, r.modelo_sin_filtro, "Sí" if r.correcto else "<b>No</b>"])
-    h += [tabla(filas, [3.3, 7.3, 3.0, 2.0]), Spacer(1, 4), Paragraph(
+    h += [tabla(filas, [3.3, 7.3, 3.0, 2.0]), Spacer(1, 10), Paragraph(
         f"<b>Resultado: {int(ood.correcto.sum())} de 10 rechazadas.</b> La reseña de un teléfono pasa el filtro "
         f"(es inglés con vocabulario de queja) y sale ESCALAR (36 %): el filtro detecta idioma y vocabulario, pero no "
         f"el tema. Las letras al azar se rechazan con un motivo impreciso (\"no parece inglés\"). Sin el filtro, el "
@@ -293,45 +298,9 @@ def main():
             "ver la corrida 1; no se aplicó, se mantuvo el resultado original y la cifra que la descarta es de "
             "validación. (5) Las 4 etiquetas de prueba corregidas se reportan aparte y no cambian el resultado "
             "oficial. (6) Se usó un asistente de IA (Claude) para programar y redactar; el modelo entregado no usa "
-            "ningún LLM, y las etiquetas, los criterios de la guía y la validación de los errores son de la autora.",
+            "ningún LLM, y las etiquetas, los criterios de la guía y la validación de los errores son de la autora. "
+            "Código, datos y resultados: github.com/adrianavalbo/escalar-quejas.",
             P)]
-
-    # ---------------- 8. Guia y aplicacion ----------------
-    h += [PageBreak(), Paragraph("8. Guía de etiquetado y la aplicación", H1), Paragraph(
-        "Criterios con los que se etiquetaron las 549 quejas (archivo <i>data/guia_etiquetado.md</i>). Basta con que "
-        "se cumpla uno para ESCALAR; si no se cumple ninguno, la queja va a la fila normal.", P),
-          tabla([["Criterio", "Cuándo aplica", "Señales típicas en el texto (inglés)"],
-                 ["E1", "Pérdida inminente o en curso de vivienda, vehículo o bienes",
-                  "foreclosure, sale date, eviction, repossess, tow"],
-                 ["E2", "Sin acceso a su dinero ahora y sin poder cubrir necesidades",
-                  "account frozen, funds held, can't pay rent, food, medicine"],
-                 ["E3", "Fraude o cargos no autorizados sin resolver, <b>con dinero perdido</b>",
-                  "scam, stolen, unauthorized, drained my account"],
-                 ["E4", "Persona vulnerable afectada", "elderly, disabled, hospital, veteran, domestic violence"],
-                 ["E5", "Acoso o amenazas del acreedor o cobrador", "threatened arrest, calls at work, harassment"],
-                 ["E6", "Plazo cercano con consecuencia grave", "court date, garnishment, deadline"],
-                 ["NO", "Disputas plantilla del reporte de crédito, mal servicio, comisiones pequeñas, problemas "
-                        "resueltos o pasados, solicitudes de información, deuda \"que no es mía\" sin dinero perdido "
-                        "(regla 5)", "inaccurate, 15 USC 1681, please explain, on hold"]],
-                [1.4, 7.6, 7.0]), Spacer(1, 4), Paragraph(
-        "<b>Reglas de desempate:</b> juzgar solo con el texto; una amenaza vaga del consumidor (\"I will sue\") no es "
-        "E5; si el daño ocurrió hace meses y solo pide corrección, es NO ESCALAR; ante una duda de más de unos 20 s, "
-        "Dudoso (excluido del entrenamiento).", P), Paragraph(
-        "<b>La aplicación.</b> Quien la usa pega el texto y presiona Decidir; no programa ni reentrena nada. Se abre "
-        "con doble clic en <i>Abrir app.bat</i>, que instala lo necesario la primera vez. Muestra la clase, la "
-        "probabilidad calibrada, el umbral aplicado y el tiempo de respuesta, y explica por qué decidió. Código, "
-        "datos y resultados: <b>github.com/adrianavalbo/escalar-quejas</b>.", P)]
-    from reportlab.lib.utils import ImageReader
-
-    def img(ruta, ancho_cm):
-        w, hh = ImageReader(str(ruta)).getSize()
-        return Image(str(ruta), ancho_cm * cm, ancho_cm * cm * hh / w)
-
-    h += [KeepTogether([Table([[img(REP / "app_escalar.png", 8.2), img(REP / "app_rechazo.png", 8.2)]],
-                              style=[("VALIGN", (0, 0), (-1, -1), "TOP")]),
-                        Paragraph("Figura 3. La aplicación con una queja nueva que nunca se usó en el desarrollo "
-                                  "(izquierda: ESCALAR, 32 % frente a un umbral de 14 %) y con una entrada fuera de "
-                                  "dominio en español (derecha: la app no decide y pide revisión humana).", CAP)])]
 
     doc = SimpleDocTemplate(str(REP / "pdf" / "_cuerpo.pdf"), pagesize=letter, leftMargin=2 * cm, rightMargin=2 * cm,
                             topMargin=1.8 * cm, bottomMargin=1.8 * cm,
@@ -339,7 +308,7 @@ def main():
                             author="Adriana Arisbet Valdez Bojorquez")
 
     def pie(canvas, d):
-        canvas.setFont("Arial", 8)
+        canvas.setFont("Times", 10)
         canvas.drawRightString(letter[0] - 2 * cm, 1.1 * cm, f"{d.page + 1}")
         canvas.drawString(2 * cm, 1.1 * cm, "Práctica 1 · Valdez Bojorquez Adriana Arisbet")
 
