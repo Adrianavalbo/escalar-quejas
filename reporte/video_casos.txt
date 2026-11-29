@@ -1,6 +1,6 @@
 CASOS PARA EL VIDEO (copiar y pegar en la app)
 
-Abrir la app:  .venv\Scripts\python.exe -m streamlit run app\clasificar.py
+Abrir la app:  https://escalar-quejas.streamlit.app/   (respaldo sin internet: doble clic en "Abrir app.bat")
 
 ======================================================================
 1. CASO NUEVO URGENTE (nunca etiquetado ni usado en el desarrollo)

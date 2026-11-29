@@ -1,17 +1,20 @@
 # Guion del video: Práctica 1 (3 a 5 minutos, sin cortes)
 
 **Antes de grabar**
-- Abre la app con doble clic en `Abrir app.bat` y deja la página cargada.
+- Abre la app en línea: **https://escalar-quejas.streamlit.app/**. Hazlo unos minutos antes, porque si nadie la usó en días tarda unos 30 segundos en despertar. Si falla el internet, usa `Abrir app.bat` como respaldo: funciona igual.
 - Ten abierto `reporte/video_casos.txt` para copiar los textos.
-- Haz una prueba con cualquier texto antes de grabar: la primera respuesta tarda un poco más porque carga el modelo.
+- Haz una prueba con cualquier texto antes de grabar y luego presiona **Limpiar**: la primera respuesta tarda un poco más porque carga el modelo.
+- Deja la app en modo claro. Si quieres, en la sección 1 puedes mostrar el interruptor 🌙 Oscuro y regresarlo a claro.
 - Graba la pantalla completa con tu voz (por ejemplo, con la Barra de juegos de Windows: Win + Alt + R).
 
 ---
 
 ## 1. Presentación (0:00 a 0:35)
-**En pantalla:** la app vacía.
+**En pantalla:** la app vacía, con la barra de direcciones del navegador visible.
 
 > Hola, soy Adriana Valdez. Esta es mi práctica 1: una aplicación que decide si la queja de un consumidor sobre un producto financiero debe escalarse hoy a una persona o puede esperar en la fila normal, unos 10 días.
+>
+> La app está publicada en internet, en escalar-quejas.streamlit.app, así que cualquiera puede usarla sin instalar nada ni programar.
 >
 > El modelo lo entrené desde cero con TF-IDF y una red neuronal densa, sin modelos de lenguaje ni servicios preentrenados. Usé 549 quejas reales de la base pública de la CFPB de Estados Unidos, que etiqueté yo sola en unas 7 horas.
 
@@ -53,14 +56,14 @@
 > La app dice ESCALAR con 36 %. Se equivoca porque el filtro revisa el idioma y el vocabulario, pero no el tema: la reseña está en inglés y usa palabras de queja. Además, como el umbral es bajo, casi cualquier queja lo supera.
 
 ## 7. Resultados y cuándo no usarla (3:35 a 4:20)
-**En pantalla:** puedes mostrar la página 3 del PDF (la tabla de costos) o quedarte en la app.
+**En pantalla:** puedes mostrar la tabla de costos del PDF (sección 4) o quedarte en la app.
 
 > En el conjunto de prueba, que corrí una sola vez, el modelo detecta 48 de 50 quejas urgentes y cuesta 417 por cada 1000 quejas. Escalar todo costaría 640 y no escalar nada, 1,799.
 >
 > El precio es que escala alrededor del 69 % de las quejas. Si el equipo no puede atender ese volumen el mismo día, el umbral tendría que volver a elegirse.
 >
-> No hay que usarla con textos en otro idioma, con mensajes que no sean quejas financieras, ni como única decisión cuando hay amenazas legales o de salud. Además, las etiquetas son de una sola persona, así que reflejan mi criterio. Todo eso está explicado en el PDF. Gracias.
+> No hay que usarla con textos en otro idioma, con mensajes que no sean quejas financieras, ni como única decisión cuando hay amenazas legales o de salud. Además, las etiquetas son de una sola persona, así que reflejan mi criterio. Todo eso está explicado en el PDF, y la app se puede probar en escalar-quejas.streamlit.app. Gracias.
 
 ---
 
-**Duración aproximada:** 4 min 20 s. Si te pasas de 5 minutos, acorta la sección 2 o la 7; no quites la 6.
+**Duración aproximada:** 4 min 30 s. Si te pasas de 5 minutos, acorta la sección 2 o la 7; no quites la 6.
