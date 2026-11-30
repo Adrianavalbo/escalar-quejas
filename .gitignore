@@ -9,3 +9,6 @@ reporte/pdf/
 
 # respaldos intermedios del etiquetado
 data/etiquetas_respaldo_*.csv
+
+# video de la entrega (pesado y personal)
+reporte/*.mp4
