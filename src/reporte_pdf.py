@@ -299,8 +299,7 @@ def main():
             "validación. (5) Las 4 etiquetas de prueba corregidas se reportan aparte y no cambian el resultado "
             "oficial. (6) Se usó un asistente de IA (Claude) para programar y redactar; el modelo entregado no usa "
             "ningún LLM, y las etiquetas, los criterios de la guía y la validación de los errores son de la autora. "
-            "Aplicación en línea: escalar-quejas.streamlit.app. Código, datos y resultados: "
-            "github.com/adrianavalbo/escalar-quejas.",
+            "Código, datos y resultados: github.com/adrianavalbo/escalar-quejas.",
             P)]
 
     doc = SimpleDocTemplate(str(REP / "pdf" / "_cuerpo.pdf"), pagesize=letter, leftMargin=2 * cm, rightMargin=2 * cm,
